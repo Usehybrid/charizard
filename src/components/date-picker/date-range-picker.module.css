@@ -96,29 +96,34 @@
   border-collapse: collapse;
   border-spacing: 0;
 }
-.headRow {
-  display: flex;
+.headRow,
+.row {
+  display: grid;
+  grid-template-columns: repeat(7, 36px);
+  column-gap: 0;
 }
-.headCell {
+.table .headCell {
   font-size: calc(13 * var(--zap-px));
   color: var(--text-hint);
   border-radius: 8px;
   font-weight: 400;
   width: 36px;
+  box-sizing: border-box;
+  padding: 0;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 .row {
-  display: flex;
   width: 100%;
   margin-top: calc(6 * var(--zap-px));
   border-bottom: none !important;
 }
-.cell {
+.table .cell {
   text-align: center;
   font-size: calc(10 * var(--zap-px));
   padding: 0;
+  box-sizing: border-box;
   position: relative;
   width: 36px;
 }
