@@ -17,6 +17,8 @@ import {SortableList} from './sortable/SortableList'
 import {GroupedSelection} from './GroupedSelection'
 import type {CustomColCheckedState, TableCustomColumns} from '../types'
 import useDeepCompareEffect from 'use-deep-compare-effect'
+import {TooltipV2} from '../../tooltip-v2'
+import {TOOLTIP_DEFAULTS} from '../../../utils/constants'
 
 interface TableCustomColsProps {
   customColumnConfig: {
@@ -63,6 +65,15 @@ export default function TableCustomCols({
     _onClose()
     setSearch('')
   }
+
+  React.useEffect(() => {
+    if (!isOpen) return
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !event.defaultPrevented) onClose()
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [isOpen, onClose])
 
   // Non-hideable columns the picker still lists (greyed out, always checked) so
   // their position is visible. The table's own control columns are excluded:
@@ -151,9 +162,16 @@ export default function TableCustomCols({
 
   return (
     <>
-      <button onClick={onOpen} className={clsx('zap-reset-btn', classes.actionCommon)}>
-        <SVG path={viewColIcon} width={16} height={16} />
-      </button>
+      <TooltipV2
+        placement="top"
+        portalId={TOOLTIP_DEFAULTS.portalId}
+        trigger={
+          <button onClick={onOpen} className={clsx('zap-reset-btn', classes.actionCommon)}>
+            <SVG path={viewColIcon} width={16} height={16} />
+          </button>
+        }
+        content="Columns"
+      />
       <Portal>
         {isOpen && (
           <DrawerV2 isOpen={isOpen} title="Columns" onClose={onClose} size="sm" buttons={footerBtn}>
