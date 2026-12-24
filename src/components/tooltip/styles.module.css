@@ -8,7 +8,7 @@
   padding: 8px 12px;
   border-radius: 4px;
   position: relative;
-  background: var(--text-primary);
+  background: var(--surface-inverse);
   color: var(--text-on-primary);
   font-size: 14px;
   line-height: 20px;
@@ -17,6 +17,6 @@
 
 .arrow {
   --arrow-size: 6px;
-  --arrow-background: var(--text-primary);
+  --arrow-background: var(--surface-inverse);
   transition: 0.3s all ease-in-out;
 }

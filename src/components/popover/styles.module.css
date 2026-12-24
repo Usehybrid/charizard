@@ -9,7 +9,7 @@
 }
 
 .content.black {
-  background: var(--text-primary);
+  background: var(--surface-inverse);
   color: var(--text-on-primary);
 }
 
@@ -22,7 +22,7 @@
   position: absolute;
   top: 0;
   right: 0;
-  padding: 0.5rem;
+  padding: calc(6 * var(--zap-px));
 }
 
 .arrow {
@@ -32,11 +32,11 @@
 }
 
 .arrow.black {
-  --arrow-background: var(--text-primary);
+  --arrow-background: var(--surface-inverse);
 }
 
 .arrow.white {
-  --arrow-background: var(--neutral-arch-200);
+  --arrow-background: var(--surface-muted);
 }
 
 .trigger[aria-expanded='true'] ~ .positioner > .arrow {

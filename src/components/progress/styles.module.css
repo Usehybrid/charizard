@@ -44,7 +44,7 @@
 }
 
 .line {
-  width: 2.8rem;
+  width: calc(36 * var(--zap-px));
   height: 1px;
   background: var(--chart-track);
 }
@@ -78,7 +78,7 @@
 }
 
 .circle.active {
-  background: var(--theme-royal-blue-tint);
+  background: var(--action-primary);
   font-weight: 700;
   color: var(--text-on-primary);
 }
@@ -93,7 +93,7 @@
   position: absolute;
   top: 0;
   left: 0;
-  border: 1px dashed var(--theme-royal-blue-tint);
+  border: 1px dashed var(--action-border);
   border-radius: 50%;
   transform: translate(-2px, -2px);
 }

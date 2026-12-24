@@ -133,7 +133,9 @@ export const getControlStyles = (
           : 'var(--action-border) !important',
       },
       ':focus-within': {
-        boxShadow: errorMsg ? 'var(--status-error) !important' : 'var(--theme-blue) !important',
+        boxShadow: errorMsg
+          ? '0 0 0 1px var(--feedback-error-text)'
+          : '0 0 0 1px var(--focus-ring)',
       },
       cursor: !isFocused ? 'pointer' : undefined,
     }),

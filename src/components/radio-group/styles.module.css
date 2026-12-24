@@ -146,3 +146,8 @@
   width: 100px;
   margin-bottom: 20px;
 }
+
+.radio input:focus-visible + .radioControl {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}

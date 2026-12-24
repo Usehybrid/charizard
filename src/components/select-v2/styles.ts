@@ -14,7 +14,7 @@ export const styles: StylesConfig<any> = {
       ':hover': {
         borderColor: 'var(--action-border)',
       },
-      borderColor: state.isFocused ? 'var(--action-border)' : 'var(--stroke-border)',
+      borderColor: state.isFocused ? 'var(--action-border)' : 'var(--stroke-control)',
       backgroundColor: 'var(--surface-default)',
       gap: '4px',
       opacity: state.isDisabled ? 0.5 : 1,

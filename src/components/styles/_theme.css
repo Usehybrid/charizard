@@ -75,8 +75,8 @@
   --stroke-tabs-sections: #39393f;
   --stroke-border: #343439;
   --stroke-divider: #303035;
-  --stroke-buttons-input: #62626c;
-  --stroke-control: #62626c;
+  --stroke-buttons-input: var(--stroke-control);
+  --stroke-control: #81818c;
   --stroke-selection: #55555e;
   --action-primary-hover: #345ddf;
   --action-border: #9db2ff;

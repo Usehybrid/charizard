@@ -6,6 +6,8 @@ import classes from "./table-export.module.css";
 import { SVG } from "../../svg";
 import { useMachine, normalizeProps, Portal } from "@zag-js/react";
 import { getFileTypeIcon } from "../../upload/helper";
+import { TooltipV2 } from "../../tooltip-v2";
+import { TOOLTIP_DEFAULTS } from "../../../utils/constants";
 
 interface TableExportProps {
   exportConfig: {
@@ -38,38 +40,52 @@ export default function TableExport({ exportConfig }: TableExportProps) {
 
   if (exportConfig?.isLegacy)
     return (
-      <button
-        onClick={() => handleExportInternal("csv")}
-        className={clsx(classes.actionCommon, "zap-reset-btn")}
-        disabled={isExporting}
-        aria-busy={isExporting}
-        aria-label={isExporting ? "Exporting table" : "Export table"}
-      >
-        <SVG
-          path={noteDownloadIcon}
-          width={16}
-          height={16}
-          spanClassName={clsx(isExporting && classes.exportingIcon)}
-        />
-      </button>
+      <TooltipV2
+        placement="top"
+        portalId={TOOLTIP_DEFAULTS.portalId}
+        trigger={
+          <button
+            onClick={() => handleExportInternal("csv")}
+            className={clsx(classes.actionCommon, "zap-reset-btn")}
+            disabled={isExporting}
+            aria-busy={isExporting}
+            aria-label={isExporting ? "Exporting table" : "Export table"}
+          >
+            <SVG
+              path={noteDownloadIcon}
+              width={16}
+              height={16}
+              spanClassName={clsx(isExporting && classes.exportingIcon)}
+            />
+          </button>
+        }
+        content="Export"
+      />
     );
 
   return (
     <div className={classes.tableExportBox}>
-      <button
-        {...api.getTriggerProps()}
-        className={clsx(classes.actionCommon, "zap-reset-btn", api.open && classes.active)}
-        disabled={isExporting}
-        aria-busy={isExporting}
-        aria-label={isExporting ? "Exporting table" : "Export table"}
-      >
-        <SVG
-          path={noteDownloadIcon}
-          width={16}
-          height={16}
-          spanClassName={clsx(isExporting && classes.exportingIcon)}
-        />
-      </button>
+      <TooltipV2
+        placement="top"
+        portalId={TOOLTIP_DEFAULTS.portalId}
+        trigger={
+          <button
+            {...api.getTriggerProps()}
+            className={clsx(classes.actionCommon, "zap-reset-btn", api.open && classes.active)}
+            disabled={isExporting}
+            aria-busy={isExporting}
+            aria-label={isExporting ? "Exporting table" : "Export table"}
+          >
+            <SVG
+              path={noteDownloadIcon}
+              width={16}
+              height={16}
+              spanClassName={clsx(isExporting && classes.exportingIcon)}
+            />
+          </button>
+        }
+        content="Export"
+      />
 
       <Wrapper>
         <div {...api.getPositionerProps()} className={classes.positioner}>

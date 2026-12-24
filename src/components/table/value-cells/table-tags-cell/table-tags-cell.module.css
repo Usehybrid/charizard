@@ -19,7 +19,7 @@
 }
 
 .positioner [data-part='arrow'] {
-  --arrow-background: white;
+  --arrow-background: var(--surface-default);
   --arrow-size: 8px;
 }
 

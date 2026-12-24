@@ -75,7 +75,7 @@
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  border: 1px solid var(--stroke-selection);
+  border: 1px solid var(--stroke-control);
   flex-shrink: 0;
 }
 .radio:hover .radioControl :not(.controlDisabled) {
@@ -144,4 +144,9 @@
 
 .infoIcon > path {
   fill: var(--action-text);
+}
+
+.radio input:focus-visible + .radioControl {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }

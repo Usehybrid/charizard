@@ -34,7 +34,8 @@ dialogs, skeletons and toasts in both modes. The charcoal text pairs were checke
 against 4.5:1 and control boundaries against 3:1. A token check does not substitute
 for rendered component QA.
 
-Run `node scripts/check-dark-mode.mts` for local SVG ink and status contrast checks.
+Run `vp node scripts/check-dark-mode.mts` for local SVG, text, control and status
+contrast checks.
 These checks are not added to CI.
 
 ## Console integration
@@ -52,5 +53,5 @@ for the initial splash. The default remains Light. Zenex integration is deferred
 
 These branches are for coordinated local review. Before deployment, publish the
 updated Charizard package and update console's dependency to that released version;
-the existing published 3.0.0 does not contain these tokens. Do not deploy console
-alone against the old package.
+the published package pinned by console does not contain these tokens. The local
+link must stay in place for console development until then.

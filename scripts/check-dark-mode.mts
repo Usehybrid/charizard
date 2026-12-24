@@ -45,6 +45,24 @@ for (const kind of ['success', 'warning', 'info', 'error']) {
 }
 assert.ok(ratio(dark['--text-primary'], dark['--surface-muted']) >= 4.5, 'No change tag')
 assert.ok(ratio(dark['--text-secondary'], dark['--surface-default']) >= 4.5, 'Sidebar glyphs')
-console.log(
-  'Dark-mode checks passed: navy/stroked icons, preserved artwork, all status tags and sidebar contrast',
-)
+for (const surface of ['default', 'raised', 'muted', 'hover', 'page']) {
+  const bg = dark[`--surface-${surface}`]
+  for (const token of [
+    'text-primary',
+    'text-secondary',
+    'text-tertiary',
+    'action-text',
+    'link-rest',
+  ]) {
+    assert.ok(ratio(dark[`--${token}`], bg) >= 4.5, `${token} on ${surface}`)
+  }
+  for (const token of ['stroke-control', 'focus-ring']) {
+    assert.ok(ratio(dark[`--${token}`], bg) >= 3, `${token} on ${surface}`)
+  }
+}
+for (const palette of [light, dark]) {
+  for (const token of ['surface-inverse', 'action-primary', 'action-primary-hover']) {
+    assert.ok(ratio(palette['--text-on-primary'], palette[`--${token}`]) >= 4.5, token)
+  }
+}
+console.log('Theme checks passed for icons, artwork, feedback, surfaces, controls and focus rings')

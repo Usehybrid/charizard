@@ -11,7 +11,15 @@
 }
 
 .checkbox .checkboxInput {
-  display: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.checkbox .checkboxInput:focus-visible + .checkboxBox {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 .checkbox .checkboxBox {
