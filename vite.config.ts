@@ -12,7 +12,11 @@ export default defineConfig({
   plugins: [
     react({jsxImportSource: 'react'}),
     dts({
-      bundleTypes: true, // Merge all types into one file
+      bundleTypes: {
+        // The TypeScript 6 API shim has no lib.*.d.ts files. Let API Extractor
+        // use its bundled compiler's standard library when merging declarations.
+        invokeOptions: {typescriptCompilerFolder: undefined},
+      },
       insertTypesEntry: true, // Insert type entry file in the package
       tsconfigPath: './tsconfig.app.json', // Points to your tsconfig
     }),
