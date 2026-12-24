@@ -6,8 +6,6 @@
     "module": "ESNext",
     "skipLibCheck": true,
     "allowJs": false,
-    "esModuleInterop": false,
-    "ignoreDeprecations": "6.0",
     "allowSyntheticDefaultImports": true,
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,

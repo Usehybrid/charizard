@@ -49,7 +49,7 @@ To bump to the latest version in a consuming app:
 pnpm up @hybr1d-tech/charizard -L
 ```
 
-The library declares its dependencies (React 19, Zag.js, TanStack Table, etc.) as peer dependencies so your app controls the versions — pnpm auto-installs missing peers by default (v8 and later; this repo itself runs pnpm 11). Check [`package.json`](package.json) for the full list.
+The library declares its dependencies (React 19, Zag.js, TanStack Table, etc.) as peer dependencies so your app controls the versions — pnpm auto-installs missing peers by default (v8 and later; this repo itself runs pnpm 12). Check [`package.json`](package.json) for the full list.
 
 ### Styles
 
@@ -127,6 +127,11 @@ vp run test           # run tests (includes a mount-smoke test of every showcase
 
 Note: the showcase pages live inside the main `tsconfig.app.json` project, so a type
 error in a page fails `vp run build` too — intentional, it keeps the showcase honest.
+
+The build uses TypeScript 7 for `tsc` through the `@typescript/native` alias. Keep
+the `typescript` alias pointing to `@typescript/typescript6` while the prop generator
+and `vite-plugin-dts` require the TypeScript 6 compiler API. See Microsoft's
+[side-by-side setup](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-60).
 
 The prop tables under each component's **API reference** are generated from the TypeScript
 types by [`scripts/extract-props.mts`](scripts/extract-props.mts) into
