@@ -792,7 +792,7 @@ const getCommonPinningStyles = (
         : isFirstRightPinnedColumn && showRightShadow
           ? rightShadow
           : undefined,
-    left: isPinned === 'start' ? `${column.getStart('start')}px` : undefined,
+    left: isPinned === 'start' ? `${column.getStart('start') - 1}px` : undefined,
     right: isPinned === 'end' ? `${column.getAfter('end')}px` : undefined,
     position: isPinned ? 'sticky' : undefined,
     zIndex: isPinned ? 2 : 0,
